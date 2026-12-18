@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>광주 한국어 탐험 · Gwangju Korean Explorer</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-root">
+    <!-- 3D / 2D World Viewport -->
+    <div id="world-container" class="world-container" aria-label="광주 3D 탐험 월드"></div>
+
+    <!-- Minimal Top HUD -->
+    <header class="hud-top" aria-label="진행도 및 설정">
+      <button type="button" id="btn-home-progress" class="hud-pill hud-progress" aria-label="홈 및 진행도 보기">
+        <span class="hud-brand">🌿 광주 탐험</span>
+        <span class="hud-stat" id="hud-stars">★ 0</span>
+        <span class="hud-stat" id="hud-missions">미션 0</span>
+        <span class="hud-stat" id="hud-words">단어 0</span>
+      </button>
+
+      <div class="hud-right-group">
+        <span id="hud-mode-badge" class="hud-mini-badge hidden">2D 지도</span>
+        <button type="button" id="btn-settings" class="hud-pill hud-icon-btn" aria-label="설정 열기">⚙️</button>
+      </div>
+    </header>
+
+    <!-- Non-blocking status toast (Low-spec / 2D fallback / Speech notice) -->
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Corner 2D Schematic Minimap -->
+    <aside class="minimap-wrap" aria-label="미니맵 (장소를 누르면 자동 이동)">
+      <div class="minimap-head">
+        <span>🗺️ 미니맵</span>
+        <small>탭해서 이동</small>
+      </div>
+      <canvas id="minimap-canvas" width="220" height="132"></canvas>
+    </aside>
+
+    <!-- Bottom Proximity Action Dock -->
+    <div id="action-dock" class="action-dock hidden" aria-live="polite">
+      <div class="action-place-info">
+        <span id="action-place-icon" class="action-icon">🚌</span>
+        <div>
+          <div id="action-place-name" class="action-name">유·스퀘어</div>
+          <div id="action-place-sub" class="action-sub">광주종합버스터미널 · U-Square</div>
+        </div>
+      </div>
+      <div class="action-buttons" id="action-buttons"></div>
+    </div>
+
+    <!-- Subtle tap-to-move guide pill when no place is nearby -->
+    <div id="move-hint-pill" class="move-hint-pill">
+      👆 땅이나 장소를 탭하면 걸어가요 · Tap anywhere or a place to walk
+    </div>
+
+    <!-- Home / Welcome & Progress Overlay -->
+    <section id="home-overlay" class="overlay-backdrop" aria-label="홈 화면">
+      <div class="modal-card home-card" role="dialog" aria-modal="true">
+        <div class="home-badge-row">
+          <span class="badge badge-mint">TOPIK I (1~2급)</span>
+          <span class="badge badge-sky">실제 광주 좌표 기반</span>
+        </div>
+        <h1 class="home-title">광주 한국어 탐험</h1>
+        <p class="home-subtitle">Gwangju Korean Explorer · 3D Learning World</p>
+
+        <p class="home-desc">
+          유·스퀘어와 광주 지하철 1호선 역을 걸어 다니며<br />
+          <strong>한글 단어 조립 + 발음 + NPC 대화</strong>로 한국어를 연습해요.
+        </p>
+
+        <div class="home-stats-grid">
+          <div class="stat-card">
+            <div class="stat-val" id="home-stat-stars">0</div>
+            <div class="stat-label">모은 별 · Stars</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="home-stat-missions">0</div>
+            <div class="stat-label">완료 미션 · Missions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-val" id="home-stat-words">0</div>
+            <div class="stat-label">배운 단어 · Words</div>
+          </div>
+        </div>
+
+        <div class="next-unlock-bar" id="home-next-unlock"></div>
+
+        <div class="home-controls-tip">
+          <span>👆 <strong>탭</strong>해서 이동 / Tap to walk</span>
+          <span>🔍 <strong>핀치·휠</strong> 줌 / Zoom</span>
+          <span>🗺️ <strong>미니맵</strong> 빠른 이동</span>
+        </div>
+
+        <div class="home-actions">
+          <button type="button" id="btn-start-explore" class="btn btn-primary btn-wide">
+            🚀 탐험 시작하기 · Start Exploring
+          </button>
+          <button type="button" id="btn-reset-progress" class="btn btn-danger-soft">
+            ↺ 처음부터 다시 · Reset Progress
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Settings Modal -->
+    <section id="settings-overlay" class="overlay-backdrop hidden" aria-label="설정">
+      <div class="modal-card settings-card" role="dialog" aria-modal="true">
+        <div class="mission-card-top">
+          <span class="badge badge-sky">⚙️ 설정 · Settings</span>
+          <button type="button" id="btn-settings-close" class="btn-icon-close" aria-label="설정 닫기">✕</button>
+        </div>
+
+        <div class="settings-list">
+          <label class="setting-row">
+            <div>
+              <strong>🔊 소리 및 음성 안내</strong>
+              <div class="en-sub">Sound effects &amp; Korean speech (ko-KR)</div>
+            </div>
+            <input type="checkbox" id="toggle-sound" class="toggle-switch" checked />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <strong>🪶 저사양 모드 (그림자/안개 끄기)</strong>
+              <div class="en-sub">Low-spec mode for smoother mobile FPS</div>
+            </div>
+            <input type="checkbox" id="toggle-lowspec" class="toggle-switch" />
+          </label>
+
+          <label class="setting-row">
+            <div>
+              <strong>🗺️ 2D 도식 지도 모드로 보기</strong>
+              <div class="en-sub">Switch to 2D schematic map (same lessons)</div>
+            </div>
+            <input type="checkbox" id="toggle-mode2d" class="toggle-switch" />
+          </label>
+        </div>
+
+        <div class="settings-meta" id="settings-perf-info">
+          렌더 모드: 3D (WebGL) · FPS: --
+        </div>
+
+        <div class="settings-footer">
+          <button type="button" id="btn-settings-home" class="btn btn-soft">🏠 홈/진행도 보기</button>
+          <button type="button" id="btn-settings-done" class="btn btn-primary">확인 · Done</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full-screen Learning Mission (Jamo Assembly) -->
+    <section id="learning-overlay" class="overlay-fullscreen hidden" aria-label="학습 미션 모드"></section>
+
+    <!-- Pronunciation Popup (SVG Mouth + 3x Speech) -->
+    <section id="pronunciation-overlay" class="overlay-backdrop z-top hidden" aria-label="발음 팝업"></section>
+
+    <!-- NPC Dialogue Mission Overlay -->
+    <section id="dialogue-overlay" class="dialogue-layer hidden" aria-label="NPC 대화 미션"></section>
+
+    <!-- Subway Fast Travel & Announcement Overlay -->
+    <section id="train-overlay" class="overlay-backdrop hidden" aria-label="지하철 빠른 이동"></section>
+
+    <!-- Generic Info / Coming Soon / Unlock Celebration Modal -->
+    <section id="info-overlay" class="overlay-backdrop z-top hidden" aria-label="알림 팝업"></section>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

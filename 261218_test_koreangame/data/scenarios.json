@@ -1,0 +1,303 @@
+{
+  "source": "TOPIK I (1~2급) 문법·대화 시나리오 자체 편찬",
+  "asOf": "2026-12-18",
+  "scenarios": [
+    {
+      "id": "usquare-01",
+      "placeId": "usquare",
+      "zone": "usquare",
+      "title": "목포 가는 표 사기",
+      "titleEn": "Buy a bus ticket to Mokpo",
+      "missionCardKo": "유·스퀘어 매표소에서 목포로 가는 편도 표 한 장을 사세요.",
+      "missionCardEn": "Buy one one-way ticket to Mokpo at the U-Square ticket counter.",
+      "npcName": "민지 매표원",
+      "npcRole": "매표소 직원",
+      "grammarFocus": ["-(으)로 가요", "-주세요", "얼마예요?"],
+      "turns": [
+        {
+          "npc": "어서 오세요! 어디로 가세요?",
+          "npcEn": "Welcome! Where are you heading?",
+          "type": "choice",
+          "options": ["목포로 가요.", "어제 먹었어요.", "지금 자요."],
+          "optionsEn": ["I am going to Mokpo.", "I ate yesterday.", "I am sleeping now."],
+          "answerIndex": 0,
+          "grammarTag": "-(으)로 가요",
+          "grammarNote": "장소 뒤에 '-(으)로 가요'를 붙여 방향을 말해요."
+        },
+        {
+          "npc": "네, 목포요. 편도예요, 왕복이에요?",
+          "npcEn": "Okay, Mokpo. One-way or round-trip?",
+          "type": "input",
+          "acceptedAnswers": [
+            "편도예요",
+            "편도요",
+            "편도 주세요",
+            "편도 한 장 주세요",
+            "편도 표 주세요",
+            "편도"
+          ],
+          "sampleAnswer": "편도예요",
+          "hint": "편도",
+          "promptKo": "편도라고 말해 보세요 (예: 편도예요)",
+          "promptEn": "Say it is one-way (e.g., 편도예요)",
+          "grammarTag": "-예요 / -주세요",
+          "grammarNote": "명사 뒤에 '-예요' 또는 '-주세요'를 붙여요."
+        },
+        {
+          "npc": "몇 장 필요하세요?",
+          "npcEn": "How many tickets do you need?",
+          "type": "input",
+          "acceptedAnswers": [
+            "한 장 주세요",
+            "표 한 장 주세요",
+            "한 장이요",
+            "한 장",
+            "1장 주세요"
+          ],
+          "sampleAnswer": "표 한 장 주세요",
+          "hint": "한 장",
+          "promptKo": "표 한 장을 요청해 보세요 (예: 표 한 장 주세요)",
+          "promptEn": "Ask for one ticket (e.g., 표 한 장 주세요)",
+          "grammarTag": "-주세요",
+          "grammarNote": "물건을 살 때 '(개수) 주세요'라고 말해요."
+        },
+        {
+          "npc": "네, 여기 있습니다. 가격은 8,500원이에요.",
+          "npcEn": "Here you go. The price is 8,500 won.",
+          "type": "choice",
+          "options": ["감사합니다!", "어디에 있어요?", "몇 시에 자요?"],
+          "optionsEn": ["Thank you!", "Where is it?", "What time do you sleep?"],
+          "answerIndex": 0,
+          "grammarTag": "인사 표현",
+          "grammarNote": "표를 받고 감사 인사를 해요."
+        }
+      ]
+    },
+    {
+      "id": "usquare-02",
+      "placeId": "usquare",
+      "zone": "usquare",
+      "title": "출발 시간과 승강장 묻기",
+      "titleEn": "Ask departure time & platform",
+      "missionCardKo": "버스가 몇 시에 출발하는지, 승강장이 어디인지 물어보세요.",
+      "missionCardEn": "Ask what time the bus departs and where the boarding platform is.",
+      "npcName": "민지 매표원",
+      "npcRole": "매표소 직원",
+      "grammarFocus": ["몇 시", "-에서 -까지", "어디예요?"],
+      "turns": [
+        {
+          "npc": "안녕하세요! 표를 확인해 드릴까요?",
+          "npcEn": "Hello! Shall I check your ticket?",
+          "type": "choice",
+          "options": ["네, 몇 시에 출발해요?", "네, 사과가 맛있어요.", "아니요, 학생이에요."],
+          "optionsEn": ["Yes, what time does it depart?", "Yes, apples are delicious.", "No, I am a student."],
+          "answerIndex": 0,
+          "grammarTag": "몇 시",
+          "grammarNote": "시간을 물을 때 '몇 시에 (동사)해요?'를 써요."
+        },
+        {
+          "npc": "2시 30분에 출발해요. 광주에서 목포까지 1시간 걸려요.",
+          "npcEn": "It departs at 2:30. It takes 1 hour from Gwangju to Mokpo.",
+          "type": "input",
+          "acceptedAnswers": [
+            "승강장이 어디예요",
+            "승강장 어디예요",
+            "어디에서 타요",
+            "승강장이 어디에 있어요",
+            "어디예요"
+          ],
+          "sampleAnswer": "승강장이 어디예요?",
+          "hint": "승강장",
+          "promptKo": "승강장 위치를 물어보세요 (예: 승강장이 어디예요?)",
+          "promptEn": "Ask where the platform is (e.g., 승강장이 어디예요?)",
+          "grammarTag": "어디예요?",
+          "grammarNote": "위치를 물을 때 '장소 + 어디예요?'라고 말해요."
+        },
+        {
+          "npc": "5번 승강장이에요. 오른쪽으로 가세요.",
+          "npcEn": "It is platform 5. Please go to the right.",
+          "type": "choice",
+          "options": ["알겠습니다. 감사합니다!", "표 얼마예요?", "어제 도착했어요."],
+          "optionsEn": ["Understood. Thank you!", "How much is the ticket?", "I arrived yesterday."],
+          "answerIndex": 0,
+          "grammarTag": "-(으)세요",
+          "grammarNote": "상대방의 안내에 '알겠습니다'로 답해요."
+        }
+      ]
+    },
+    {
+      "id": "subway-01",
+      "placeId": "station-culture",
+      "zone": "subway",
+      "title": "문화전당역 몇 번 출구인지 묻기",
+      "titleEn": "Ask which exit at Culture Complex Stn.",
+      "missionCardKo": "역무원에게 국립아시아문화전당으로 가는 출구 번호를 물어보세요.",
+      "missionCardEn": "Ask the station officer which exit goes to the Asia Culture Center.",
+      "npcName": "서준 역무원",
+      "npcRole": "역무원",
+      "grammarFocus": ["어떻게 가요?", "-(으)세요", "출구"],
+      "turns": [
+        {
+          "npc": "안녕하세요! 문화전당역입니다. 무엇을 도와드릴까요?",
+          "npcEn": "Hello! This is Culture Complex Station. How can I help you?",
+          "type": "choice",
+          "options": [
+            "문화전당에 어떻게 가요?",
+            "여기가 버스예요?",
+            "김치찌개 주세요."
+          ],
+          "optionsEn": [
+            "How do I get to the Culture Complex?",
+            "Is this a bus?",
+            "Please give me kimchi stew."
+          ],
+          "answerIndex": 0,
+          "grammarTag": "어떻게 가요?",
+          "grammarNote": "가는 방법을 물을 때 '장소 + 에 어떻게 가요?'를 써요."
+        },
+        {
+          "npc": "3번 출구로 나가세요. 바로 앞에 있어요.",
+          "npcEn": "Please go out through Exit 3. It is right in front.",
+          "type": "input",
+          "acceptedAnswers": [
+            "3번 출구요",
+            "3번 출구예요",
+            "삼번 출구요",
+            "3번 출구",
+            "네 3번 출구요",
+            "감사합니다"
+          ],
+          "sampleAnswer": "3번 출구요?",
+          "hint": "3번 출구",
+          "promptKo": "3번 출구인지 확인하거나 답해 보세요 (예: 3번 출구요)",
+          "promptEn": "Confirm Exit 3 (e.g., 3번 출구요)",
+          "grammarTag": "출구",
+          "grammarNote": "출구 번호를 다시 확인하면 실수를 줄일 수 있어요."
+        },
+        {
+          "npc": "네, 맞아요! 에스컬레이터를 타고 올라가세요.",
+          "npcEn": "Yes, that's right! Please take the escalator up.",
+          "type": "choice",
+          "options": ["감사합니다!", "표 두 장 주세요.", "충전하고 싶어요."],
+          "optionsEn": ["Thank you!", "Two tickets please.", "I want to top up."],
+          "answerIndex": 0,
+          "grammarTag": "-(으)세요",
+          "grammarNote": "'-(으)세요'는 정중한 안내나 부탁 표현이에요."
+        }
+      ]
+    },
+    {
+      "id": "subway-02",
+      "placeId": "station-sangmu",
+      "zone": "subway",
+      "title": "교통카드 충전하기",
+      "titleEn": "Top up a transit card",
+      "missionCardKo": "역무원에게 교통카드를 만 원(10,000원) 충전하고 싶다고 말하세요.",
+      "missionCardEn": "Tell the station officer you want to top up your transit card with 10,000 won.",
+      "npcName": "수연 역무원",
+      "npcRole": "역무원",
+      "grammarFocus": ["-고 싶어요", "충전", "얼마"],
+      "turns": [
+        {
+          "npc": "어서 오세요! 무엇을 도와드릴까요?",
+          "npcEn": "Welcome! How can I help you?",
+          "type": "input",
+          "acceptedAnswers": [
+            "교통카드 충전하고 싶어요",
+            "교통카드를 충전하고 싶어요",
+            "충전하고 싶어요",
+            "충전해 주세요",
+            "카드 충전하고 싶어요"
+          ],
+          "sampleAnswer": "교통카드 충전하고 싶어요",
+          "hint": "충전",
+          "promptKo": "충전하고 싶다고 말해 보세요 (예: 충전하고 싶어요)",
+          "promptEn": "Say you want to top up (e.g., 충전하고 싶어요)",
+          "grammarTag": "-고 싶어요",
+          "grammarNote": "하고 싶은 일을 말할 때 '동사 + -고 싶어요'를 써요."
+        },
+        {
+          "npc": "네, 얼마 충전하세요?",
+          "npcEn": "Okay, how much would you like to add?",
+          "type": "choice",
+          "options": ["만 원 충전해 주세요.", "만 시에 가요.", "만 번 출구예요."],
+          "optionsEn": ["10,000 won, please.", "I go at 10,000 o'clock.", "It is Exit 10,000."],
+          "answerIndex": 0,
+          "grammarTag": "얼마 / -주세요",
+          "grammarNote": "금액 뒤에 '충전해 주세요'라고 말해요."
+        },
+        {
+          "npc": "카드를 여기 올려놓으세요. 충전이 끝났습니다!",
+          "npcEn": "Please place your card here. Top-up is complete!",
+          "type": "choice",
+          "options": ["감사합니다!", "어디로 가세요?", "다음 역이 뭐예요?"],
+          "optionsEn": ["Thank you!", "Where are you going?", "What is the next station?"],
+          "answerIndex": 0,
+          "grammarTag": "-(으)세요",
+          "grammarNote": "충전이 끝나면 고맙다고 인사해요."
+        }
+      ]
+    },
+    {
+      "id": "subway-03",
+      "placeId": "station-songjeong",
+      "zone": "subway",
+      "title": "광주송정역까지 가는 방법 묻기",
+      "titleEn": "Ask how to get to Gwangju Songjeong Stn.",
+      "missionCardKo": "승객에게 여기서 광주송정역까지 몇 호선을 타고 가는지 물어보세요.",
+      "missionCardEn": "Ask a passenger which subway line goes to Gwangju Songjeong Station.",
+      "npcName": "지훈 씨",
+      "npcRole": "승객",
+      "grammarFocus": ["-에서 -까지", "몇 호선", "환승"],
+      "turns": [
+        {
+          "npc": "안녕하세요! 지하철을 찾고 계세요?",
+          "npcEn": "Hello! Are you looking for the subway?",
+          "type": "choice",
+          "options": [
+            "네, 광주송정역까지 어떻게 가요?",
+            "네, 도서관에서 공부해요.",
+            "아니요, 어제 비가 왔어요."
+          ],
+          "optionsEn": [
+            "Yes, how do I get to Gwangju Songjeong Station?",
+            "Yes, I study at the library.",
+            "No, it rained yesterday."
+          ],
+          "answerIndex": 0,
+          "grammarTag": "-에서 -까지",
+          "grammarNote": "목적지를 말할 때 '장소 + 까지'를 써요."
+        },
+        {
+          "npc": "여기서 1호선을 타세요. 환승은 안 해도 돼요.",
+          "npcEn": "Take Line 1 from here. You don't need to transfer.",
+          "type": "input",
+          "acceptedAnswers": [
+            "1호선 타요",
+            "1호선이요",
+            "일호선이요",
+            "1호선",
+            "환승 안 해요",
+            "알겠습니다"
+          ],
+          "sampleAnswer": "1호선이요",
+          "hint": "1호선",
+          "promptKo": "몇 호선인지 확인해 보세요 (예: 1호선이요)",
+          "promptEn": "Confirm the line number (e.g., 1호선이요)",
+          "grammarTag": "몇 호선 / 환승",
+          "grammarNote": "지하철 노선은 '1호선, 2호선'처럼 말해요."
+        },
+        {
+          "npc": "네! 지금 다음 열차가 곧 와요. 조심히 가세요.",
+          "npcEn": "Yes! The next train is coming soon. Have a safe trip.",
+          "type": "choice",
+          "options": ["감사합니다! 안녕히 계세요.", "편도 표 주세요.", "출구가 어디예요?"],
+          "optionsEn": ["Thank you! Goodbye.", "One-way ticket please.", "Where is the exit?"],
+          "answerIndex": 0,
+          "grammarTag": "인사 표현",
+          "grammarNote": "도움을 준 승객에게 감사 인사를 전해요."
+        }
+      ]
+    }
+  ]
+}
